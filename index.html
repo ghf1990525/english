@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>英语语法动态交互实验室</title>
+<title>英语语法动态交互学习站</title>
 <style>
   :root{
     --bg-0:#0F172A; --bg-1:#1E293B;
@@ -109,14 +109,114 @@
 <body>
 <div class="wrap">
   <header class="card hero">
-    <div class="kicker">ENGLISH GRAMMAR · INTERACTIVE LAB</div>
-    <h1>英语语法动态交互实验室</h1>
+    <div class="kicker">ENGLISH GRAMMAR · INTERACTIVE LEARNING</div>
+    <h1>英语语法动态交互学习站</h1>
     <p class="sub">每套语法配易混对比总表 + 双语遮罩发音 + 沉浸刷题与错题本，先看懂，再动手练。</p>
   </header>
+  <section class="hb" id="hb-banner" data-summary="{&quot;ready&quot;: 3, &quot;unit&quot;: &quot;个核心语法专题&quot;, &quot;template&quot;: &quot;已解锁 {ready} {unit} · 收录 {metrics}&quot;, &quot;parts&quot;: [{&quot;value&quot;: 1790, &quot;label&quot;: &quot;句双语例句&quot;}, {&quot;value&quot;: 1625, &quot;label&quot;: &quot;道练习题&quot;}]}">
+<style>
+  .hb{margin:0 0 2px;padding:16px 18px;border-radius:20px;
+    background:linear-gradient(150deg,rgba(56,189,248,.14),rgba(52,211,153,.06)),var(--glass);
+    border:1px solid rgba(56,189,248,.32);
+    box-shadow:0 8px 26px rgba(56,189,248,.10);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden}
+  .hb-kicker{font-size:11px;font-weight:800;color:#38BDF8;letter-spacing:.16em}
+  .hb-sub{margin:8px 0 0;font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.6;letter-spacing:0}
+  .hb-route{display:flex;align-items:center;gap:7px;margin-top:12px;
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding-bottom:4px}
+  .hb-route::-webkit-scrollbar{display:none}
+  .hb-node{flex:none;display:inline-flex;align-items:center;gap:6px;
+    min-height:32px;padding:0 12px;border-radius:999px;white-space:nowrap;
+    font-family:inherit;font-size:12px;font-weight:800;letter-spacing:0}
+  .hb-node.is-ready{cursor:pointer;color:#0F172A;border:1px solid #38BDF8;
+    background:linear-gradient(135deg,#38BDF8,#34D399);
+    box-shadow:0 4px 14px rgba(56,189,248,.28);transition:transform .18s var(--ease)}
+  .hb-node.is-ready:hover{transform:translateY(-1px)}
+  .hb-node.is-ready:active{transform:scale(.97)}
+  .hb-node.is-locked{cursor:default;color:#94A3B8;border:1px solid rgba(148,163,184,.28);
+    background:rgba(148,163,184,.10);opacity:.72}
+  .hb-ico{font-size:11px;line-height:1}
+  .hb-arrow{flex:none;color:#64748B;font-size:12px}
+  @media (max-width:520px){
+    .hb{padding:14px}
+    .hb-sub{font-size:12px}
+    .hb-node{min-height:30px;padding:0 10px;font-size:11px}
+  }
+</style>
+  <div class="hb-kicker">GRAMMAR PATH · 学习路线</div>
+  <p class="hb-sub" id="hb-sub"></p>
+  <div class="hb-route" role="list" aria-label="学习路线"><button class="hb-node is-ready" type="button" data-target="card-状语从句" aria-label="状语从句"><span class="hb-ico" aria-hidden="true">✓</span><span class="hb-name">状语从句</span></button><span class="hb-arrow" aria-hidden="true">→</span><span class="hb-node is-locked" aria-label="定语从句 整理中"><span class="hb-ico" aria-hidden="true">🔒</span><span class="hb-name">定语从句</span></span><span class="hb-arrow" aria-hidden="true">→</span><span class="hb-node is-locked" aria-label="宾语从句 整理中"><span class="hb-ico" aria-hidden="true">🔒</span><span class="hb-name">宾语从句</span></span><span class="hb-arrow" aria-hidden="true">→</span><button class="hb-node is-ready" type="button" data-target="card-非谓语动词" aria-label="非谓语动词"><span class="hb-ico" aria-hidden="true">✓</span><span class="hb-name">非谓语动词</span></button><span class="hb-arrow" aria-hidden="true">→</span><button class="hb-node is-ready" type="button" data-target="card-虚拟语气" aria-label="虚拟语气"><span class="hb-ico" aria-hidden="true">✓</span><span class="hb-name">虚拟语气</span></button><span class="hb-arrow" aria-hidden="true">→</span><span class="hb-node is-locked" aria-label="动词时态与语态 整理中"><span class="hb-ico" aria-hidden="true">🔒</span><span class="hb-name">动词时态与语态</span></span></div>
+<script>
+(function () {
+  var banner = document.getElementById('hb-banner');
+  if (!banner) return;
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  var s = {};
+  try { s = JSON.parse(banner.getAttribute('data-summary') || '{}'); } catch (e) {}
+  var sub = document.getElementById('hb-sub');
+  if (sub) {
+    var parts = s.parts || [];
+    var metricsText = parts.map(function (p) {
+      return fmt(p.value) + (p.label ? ' ' + p.label : '');
+    }).join(' + ');
+    sub.textContent = String(s.template || '')
+      .replace('{ready}', fmt(s.ready || 0))
+      .replace('{unit}', s.unit || '')
+      .replace('{metrics}', metricsText);
+  }
+  function locate(id) {
+    var card = document.getElementById(id);
+    if (!card) return;
+    var panel = card.closest ? card.closest('.panel') : null;
+    if (panel) {
+      var series = panel.getAttribute('data-series');
+      var tabs = document.querySelectorAll('.tab');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-series') === series ? 'true' : 'false');
+      }
+      var panels = document.querySelectorAll('.panel');
+      for (var j = 0; j < panels.length; j++) {
+        panels[j].classList.toggle('on', panels[j] === panel);
+      }
+    }
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  var nodes = banner.querySelectorAll('.hb-node.is-ready');
+  for (var k = 0; k < nodes.length; k++) {
+    nodes[k].addEventListener('click', (function (target) {
+      return function () { locate(target); };
+    })(nodes[k].getAttribute('data-target')));
+  }
+})();
+</script>
+</section>
   <div class="tabs" role="tablist" aria-label="板块切换">
     <button class="tab" role="tab" data-series="clause" aria-selected="true">核心从句体系</button><button class="tab" role="tab" data-series="word" aria-selected="false">词法与谓语核心</button>
   </div>
-  <div class="panel on" data-series="clause" role="tabpanel"><div class="sec-head"><span class="rule"></span><div class="sec-txt"><h2>核心从句体系</h2><p>先建立从句骨架，再逐个击破易混引导词。</p></div></div><div class="grid"><a class="card lesson is-ready" href="./状语从句/index.html"><div class="lesson-main"><h3>状语从句学习实验室</h3><p>九大状语从句类型总览 + when/while/as 等易混对比 + 双语例句与沉浸刷题</p></div><span class="pill-go">开始演练 →</span></a><div class="card lesson is-pending"><div class="lesson-main"><h3>定语从句</h3><p>关系词选择与限制性 / 非限制性从句对比</p></div><span class="pill-pending">整理中</span></div><div class="card lesson is-pending"><div class="lesson-main"><h3>宾语从句</h3><p>语序、时态呼应和引导词三类高频陷阱</p></div><span class="pill-pending">整理中</span></div></div></div><div class="panel" data-series="word" role="tabpanel"><div class="sec-head"><span class="rule"></span><div class="sec-txt"><h2>词法与谓语核心</h2><p>谓语形式与情态系统是英语语法的第二条主线。</p></div></div><div class="grid"><a class="card lesson is-ready" href="./非谓语动词/index.html"><div class="lesson-main"><h3>初中英语非谓语动词精讲与刷题系统</h3><p>不定式 / 动名词 / 现在分词 / 过去分词四大形式对照 + 双语例句与沉浸刷题</p></div><span class="pill-go">开始演练 →</span></a><div class="card lesson is-pending"><div class="lesson-main"><h3>动词时态与语态</h3><p>时态时间轴与主动被动转换</p></div><span class="pill-pending">整理中</span></div><a class="card lesson is-ready" href="./虚拟语气/index.html"><div class="lesson-main"><h3>虚拟语气学习实验室</h3><p>虚拟语气三大类型总览 + if 条件句三大时间 + 宾语从句虚拟与易混句型对比</p></div><span class="pill-go">开始演练 →</span></a></div></div>
+  <div class="panel on" data-series="clause" role="tabpanel"><div class="sec-head"><span class="rule"></span><div class="sec-txt"><h2>核心从句体系</h2><p>先建立从句骨架，再逐个击破易混引导词。</p></div></div><div class="grid"><a id="card-状语从句" class="card lesson is-ready" href="./状语从句/index.html"><div class="lesson-main"><h3>状语从句学习实验室</h3><p>九大类型 + when/while/as 易混对比 + 沉浸刷题</p></div><span class="pill-go">开始演练 →</span></a><div class="card lesson is-pending"><div class="lesson-main"><h3>定语从句</h3><p>关系词选择 + 限制性与非限制性对比</p></div><span class="pill-pending">整理中</span></div><div class="card lesson is-pending"><div class="lesson-main"><h3>宾语从句</h3><p>语序 / 时态呼应 / 引导词三类陷阱</p></div><span class="pill-pending">整理中</span></div></div></div><div class="panel" data-series="word" role="tabpanel"><div class="sec-head"><span class="rule"></span><div class="sec-txt"><h2>词法与谓语核心</h2><p>谓语形式与情态系统是英语语法的第二条主线。</p></div></div><div class="grid"><a id="card-非谓语动词" class="card lesson is-ready" href="./非谓语动词/index.html"><div class="lesson-main"><h3>初中英语非谓语动词精讲与刷题系统</h3><p>四大形式对照 + 双语例句 + 沉浸刷题</p></div><span class="pill-go">开始演练 →</span></a><a id="card-虚拟语气" class="card lesson is-ready" href="./虚拟语气/index.html"><div class="lesson-main"><h3>虚拟语气学习实验室</h3><p>三大类型 + if 条件句三种时间 + 易混句型</p></div><span class="pill-go">开始演练 →</span></a><div class="card lesson is-pending"><div class="lesson-main"><h3>动词时态与语态</h3><p>时态时间轴 + 主动被动转换</p></div><span class="pill-pending">整理中</span></div></div></div>
+  <section class="pc-connect" id="pc-connect">
+<style>
+  .pc-connect{margin:16px 4px 0;padding:22px 24px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(56,189,248,.10),rgba(52,211,153,.04)),var(--glass);
+    border:1px solid rgba(148,163,184,.22);
+    box-shadow:0 8px 26px rgba(2,6,23,.18),inset 0 1px 0 rgba(255,255,255,.04);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .pc-kicker{font-size:11px;font-weight:800;color:#7DD3FC;letter-spacing:.16em}
+  .pc-title{margin:10px 0 0;font-size:20px;line-height:1.35;color:#F8FAFC;letter-spacing:-0.01em}
+  .pc-body{margin:10px 0 0;font-size:13.5px;font-weight:400;color:#A9B7C9;line-height:1.75;letter-spacing:0}
+  .pc-tags{margin:14px 0 0;font-size:12px;font-weight:500;color:#64748B;letter-spacing:.04em;line-height:1.6}
+  @media (max-width:520px){
+    .pc-connect{padding:18px 16px;margin:14px 2px 0}
+    .pc-title{font-size:18px}
+    .pc-body{font-size:13px}
+  }
+</style>
+  <div class="pc-kicker">ABOUT · 写在后面</div>
+  <h2 class="pc-title">一边整理语法，一边折腾学习小工具</h2>
+  <p class="pc-body">平时喜欢把干巴巴的语法文档拆开做成小网页，自己用着顺手，也分享给有需要的同学。如果你在刷题时发现哪道题有错、有特别想先看的语法点，或者也想交流怎么用 AI 做这类学习网页，随时在主页找我聊天、互相学习～</p>
+  <p class="pc-tags">语法催更 · 题目纠错 · 网页制作交流</p>
+</section>
   <footer>更新于 2026-12-11 · 本页由 lecture-to-quiz-web 自动同步。</footer>
 </div>
 <script>
