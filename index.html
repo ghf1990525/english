@@ -44,7 +44,7 @@
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -194,8 +194,13 @@
     padding: 7px 14px;
     font-weight: 800;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
+  .mode-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
   .mode-btn.active { background: #fff; color: var(--indigo); box-shadow: var(--shadow); }
+  .mobile-title { display: none; }
   .top-meta { margin-left: auto; display: flex; gap: 7px; flex-wrap: wrap; }
   .meta-chip {
     background: #fff;
@@ -357,7 +362,7 @@
     border-radius: 7px;
     padding: 1px 5px;
     margin: 0 1px;
-    font-weight: 800;
+    font-weight: 600;
     white-space: nowrap;
   }
   .hl-infinitive { background: var(--indigo-soft); color: var(--indigo); }
@@ -418,18 +423,37 @@
   .sentence-table > div { min-width: 520px; }
   .sentence-head, .sentence-row {
     display: grid;
-    grid-template-columns: 70px minmax(0, 1.45fr) minmax(0, 1fr) 116px 40px;
+    grid-template-columns: 56px minmax(0, 1.45fr) minmax(0, 1fr) 116px 40px;
     align-items: stretch;
   }
   .sentence-head { background: #F8FAFC; color: var(--muted); font-size: 11px; font-weight: 800; }
   .sentence-head > div { padding: 9px 11px; border-bottom: 1px solid var(--border); }
+  .sentence-head > div:first-child { text-align: center; }
   .sentence-row { border-bottom: 1px solid var(--border); cursor: pointer; transition: background .15s; }
   .sentence-row:last-child { border-bottom: 0; }
   .sentence-row:hover { background: #FAFBFF; }
   .sentence-row > div { padding: 9px 11px; min-width: 0; }
-  .sentence-row .col-meta { color: var(--muted); font-size: 10px; }
-  .sentence-row .col-en { font-weight: 650; }
-  .sentence-row .col-zh { color: #334155; }
+  .sentence-row .col-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748B;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .sentence-row .col-en {
+    font-size: 16px;
+    font-weight: 450;
+    letter-spacing: -.01em;
+    color: #0F172A;
+    line-height: 1.65;
+  }
+  .sentence-row .col-zh {
+    font-size: 14.5px;
+    font-weight: 400;
+    color: #475569;
+    line-height: 1.65;
+  }
   .sentence-row .col-tag { color: var(--muted); font-size: 10px; text-align: right; }
   .sentence-row .col-speak { display: grid; place-items: center; }
   .mask-text { display: inline-block; transition: filter .18s ease, opacity .18s ease; }
@@ -442,6 +466,14 @@
   .sentence-row.mask-en:hover .col-en .mask-text,
   .sentence-row.mask-zh:hover .col-zh .mask-text,
   .sentence-row.revealed .mask-text { filter: none; opacity: 1; user-select: auto; }
+  .mobile-num {
+    display: none;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 5px;
+  }
   .source-pill { display: inline-block; border-radius: 6px; padding: 1px 6px; font-size: 9px; font-weight: 800; background: #F1F5F9; color: var(--muted); }
   .source-pill.fill { background: var(--theme-soft, var(--indigo-soft)); color: var(--theme, var(--indigo)); }
 
@@ -622,7 +654,7 @@
     .topbar { padding: 10px 16px; }
     .top-meta { order: 3; margin-left: 0; width: 100%; justify-content: flex-start; }
     .content { padding: 16px; }
-    .sentence-head, .sentence-row { grid-template-columns: 62px minmax(0,1fr) minmax(0,1fr) 44px; }
+    .sentence-head, .sentence-row { grid-template-columns: 56px minmax(0,1fr) minmax(0,1fr) 44px; }
     .sentence-head > div:nth-child(4), .sentence-row > div:nth-child(4) { display: none; }
     .section-picker { grid-template-columns: 1fr; }
     .bento, .twin-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -635,12 +667,60 @@
     .analysis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mode-btn { font-size: 13px; padding: 6px 10px; }
     .meta-chip { padding: 4px 9px; }
-    .sentence-head, .sentence-row { grid-template-columns: 58px minmax(0,1fr) 44px; }
+    .sentence-head, .sentence-row { grid-template-columns: 56px minmax(0,1fr) 44px; }
     .sentence-head > div:nth-child(3), .sentence-row > div:nth-child(3) { display: none; }
     .flash-card { height: 300px; }
     .flash-text { font-size: 18px; }
     .options { grid-template-columns: 1fr; }
     .page-title { font-size: 21px; }
+  }
+  @media (max-width: 640px) {
+    .topbar { gap: 8px; row-gap: 10px; }
+    .menu-btn {
+      order: 1;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+    .mobile-title { order: 2; display: inline; font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: -.02em; }
+    .top-meta { order: 3; width: auto; margin-left: auto; justify-content: flex-end; }
+    .mode-switch { order: 4; flex: 0 0 100%; width: 100%; display: flex; }
+    .mode-btn { flex: 1 1 0; justify-content: center; padding: 8px 4px; font-size: 12px; gap: 4px; }
+    .mode-btn svg { width: 16px; height: 16px; }
+    .twin-grid { grid-template-columns: 1fr; gap: 10px; }
+    .twin-split { grid-template-columns: 1fr; gap: 8px; }
+    .hl {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 6px;
+      white-space: normal;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-wrap::before {
+      content: "← 左右滑动查看完整表格";
+      display: block;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      padding: 6px 2px 0;
+    }
+    table.data-table { min-width: 560px; }
+    table.data-table th, table.data-table td { white-space: nowrap; }
+    table.data-table th:nth-child(n+3), table.data-table td:nth-child(n+3) { white-space: normal; min-width: 140px; }
+    /* 编号零占宽：移出独立列，改由英文行内前缀承载 */
+    .sentence-head > div:first-child,
+    .sentence-row .col-meta { display: none; }
+    .sentence-head, .sentence-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 44px; }
+    /* 620px 断点隐藏了中文列，此处恢复，把宽度让给中文释义 */
+    .sentence-head > div:nth-child(3),
+    .sentence-row > div:nth-child(3) { display: block; }
+    .mobile-num { display: inline; }
   }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -672,10 +752,11 @@
   <div class="main">
     <header class="topbar">
       <button class="menu-btn" id="menuBtn" aria-label="打开导航">☰</button>
+      <span class="mobile-title">非谓语学习</span>
       <div class="mode-switch" id="modeTabs">
-        <button class="mode-btn active" data-mode="recite">📖 讲义背诵</button>
-        <button class="mode-btn" data-mode="quiz">✍️ 沉浸刷题</button>
-        <button class="mode-btn" data-mode="wrongbook">📕 智能错题本</button>
+        <button class="mode-btn active" data-mode="recite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/><path d="M12 8h5M12 12h5M12 16h3"/></svg>讲义背诵</button>
+        <button class="mode-btn" data-mode="quiz"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 2 2 4-4M5 16l2 2 4-4"/><path d="M14 8h6M14 17h6"/></svg>沉浸刷题</button>
+        <button class="mode-btn" data-mode="wrongbook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h6z"/></svg>智能错题本</button>
       </div>
       <div class="top-meta" id="topMeta"></div>
     </header>
@@ -1041,8 +1122,8 @@
       const pushed = state.mask === "zh" ? " mask-zh" : state.mask === "en" ? " mask-en" : "";
       const revealed = state.revealed.has(item.id) ? " revealed" : "";
       return '<div class="sentence-row' + pushed + revealed + '" data-sentence-id="' + esc(item.id) + '">' +
-        '<div class="col-meta">' + String(idx + 1).padStart(3, "0") + '<br><span class="source-pill ' + (item.source === "fill_blank" ? "fill" : "") + '">' + (item.source === "fill_blank" ? "填空" : "例句") + "</span></div>" +
-        '<div class="col-en"><span class="mask-text">' + highlight(item.en, item.sectionId) + "</span></div>" +
+        '<div class="col-meta">' + String(idx + 1).padStart(3, "0") + "</div>" +
+        '<div class="col-en"><span class="mobile-num">' + String(idx + 1).padStart(2, "0") + '. </span><span class="mask-text">' + highlight(item.en, item.sectionId) + "</span></div>" +
         '<div class="col-zh"><span class="mask-text">' + esc(item.zh) + "</span></div>" +
         '<div class="col-tag">' + esc(item.subSection) + "<br>" + esc(item.tag || "") + "</div>" +
         '<div class="col-speak">' + speaker(item.en, "朗读例句") + "</div></div>";
